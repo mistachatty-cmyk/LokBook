@@ -1,6 +1,12 @@
 {
-  "ignoreCommand": "! git log -1 --pretty=%B | grep -qi '\\[deploy\\]'",
+  "ignoreCommand": "exit 0",
   "rewrites": [
-    { "source": "/flip/:id", "destination": "/api/flip/:id" }
-  ]
+    {
+      "source": "/flip/:id",
+      "destination": "/api/flip/:id"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }

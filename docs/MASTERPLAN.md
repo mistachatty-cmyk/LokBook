@@ -149,3 +149,8 @@ Status legend: ✅ done · 🔶 partial/needs polish · ⬜ not started · 🔄 
   file to say so** rather than silently ignoring it — that's exactly the failure mode from §1.
 - If you're about to do something that touches more than ~30 lines of `App.jsx` in one pass, or
   anything that could be mistaken for "start fresh," stop and re-read §2.2.
+
+
+## Deployment approval2026-11-29
+
+Eric requires fresh approval after building/testing each finished release batch. Read DEPLOYMENT_POLICY.md on every visit. Earlier release notes are historical and do not authorize new deployments. The publishing workflows and automatic hosting are held; current application/backend data is unchanged. This policy-only rollout is authorized for GitHub publication, not an application release.
