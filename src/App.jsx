@@ -1005,6 +1005,7 @@ function Profile({posts,profile,setProfile,wins,lokPass,kids,cosmetics={},level,
               <button onClick={cloudSyncNow} disabled={cloudBusy} className="lok-btn flex-1 py-2 rounded-xl font-extrabold text-sm" style={{background:T.accent,color:T.onAccent,border:`3px solid ${T.ink}`,opacity:cloudBusy?0.6:1}}>{cloudBusy?"Working…":"Back up now"}</button>
               <button onClick={cloudRestoreNow} disabled={cloudBusy} className="lok-btn flex-1 py-2 rounded-xl font-bold text-sm" style={{border:`2.5px solid ${T.ink}`,background:T.card,color:T.ink,opacity:cloudBusy?0.6:1}}>Restore</button>
             </div>
+            <lok-seen></lok-seen>
             <button onClick={()=>auth.signOut()} className="lok-btn mt-1.5 w-full py-1.5 rounded-xl font-bold text-xs" style={{border:`2px solid ${T.shadow}`,color:T.ink,background:"transparent"}}>Sign out</button>
           </>):authSent?(<div className="text-xs mt-1 leading-snug">✉️ Check <strong>{authSent}</strong> for a magic link to finish signing in.</div>):(<>
             <div className="text-xs opacity-70 mt-1 leading-snug">Sign in once and your gallery follows you — new phone, same Loks, same LilLok.</div>
