@@ -941,7 +941,11 @@ export async function hashPin(pin) {
 // fromDbPost already defaults `frames` to [], and FeedCard already renders a
 // "Rendering…" placeholder for a post with no frames, so a frameless row is a
 // shape both sides have always handled — no reader needed changing.
-export const FRAMELESS_COLS = "id,title,author,frame_durations,pace_ms,mode,style,loop,votes,views,reactions,origin,created_at,music_id,latitude,longitude,location_name,location_privacy";
+//
+// Only columns the live table has: music_id and the location columns were never
+// added there, and asking for one missing column fails the whole request (400).
+// Location columns also need the "only-me" pins filtered on the server first.
+export const FRAMELESS_COLS = "id,title,author,frame_durations,pace_ms,mode,style,loop,votes,views,reactions,origin,created_at";
 
 export const fromDbPost = r => ({ id: r.id, title: r.title, author: r.author, frames: r.frames || [], frameDurations: r.frame_durations || undefined, paceMs: r.pace_ms || 160, mode: r.mode || "A", style: r.style || "bold", loop: !!r.loop, votes: r.votes || 0, views: r.views || 0, reactions: { humhah: 0, bomhogwah: 0, splat: 0, heart: 0, drip: 0, ...(r.reactions||{}) }, echoedAt: null, echoCount: 0, echoParent: null, echoExpiresAt: null, from: r.origin || "studio", createdAt: r.created_at, musicId: r.music_id || undefined, latitude: r.latitude || undefined, longitude: r.longitude || undefined, location_name: r.location_name || undefined, location_privacy: r.location_privacy || "everyone", remote: true, voted: false, viewed: false });
 
