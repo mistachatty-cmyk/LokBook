@@ -48,12 +48,15 @@ export default defineConfig({
           description: 'A home for tiny hand-drawn animations',
           theme_color: '#23306B',
           background_color: '#F2EDE2',
-          display: 'standalone',
+          display: 'fullscreen',
+          display_override: ['fullscreen', 'standalone'],
           // Was 'portrait', which locked an installed iPad or desktop PWA to a
           // phone orientation the responsive shell now handles properly.
           orientation: 'any',
           start_url: '/',
           icons: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
             { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
             { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' },
           ],

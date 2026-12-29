@@ -1227,7 +1227,7 @@ export default function WorldMapViewer({ posts = [], userLocation, theme = 'riso
       {/* Top-left: title only, low-opacity anchor when UI is hidden. */}
       <div style={{
         position: 'absolute',
-        top: 'calc(16px + env(safe-area-inset-top))', left: 14,
+        top: 'calc(16px + var(--lok-top,env(safe-area-inset-top,0px)))', left: 14,
         zIndex: 3, display: 'flex', flexDirection: 'column', gap: 8,
         pointerEvents: 'none',
       }}>
@@ -1309,7 +1309,7 @@ export default function WorldMapViewer({ posts = [], userLocation, theme = 'riso
       {/* Top-right: icon-only cluster — border style, hide UI, close. */}
       <div style={{
         position: 'absolute',
-        top: 'calc(16px + env(safe-area-inset-top))', right: 14,
+        top: 'calc(16px + var(--lok-top,env(safe-area-inset-top,0px)))', right: 14,
         zIndex: 3, display: 'flex', alignItems: 'center', gap: 8,
       }}>
         <button
@@ -1371,7 +1371,7 @@ export default function WorldMapViewer({ posts = [], userLocation, theme = 'riso
       {selectedPost && (
         <div style={{
           position: 'absolute',
-          bottom: `calc(${streetViewOn ? 118 : 210}px + env(safe-area-inset-bottom))`,
+          bottom: `calc(${streetViewOn ? 118 : 210}px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))`,
           left: 14, right: 14,
           background: T.card,
           border: `2px solid ${T.accent}`,
@@ -1404,7 +1404,7 @@ export default function WorldMapViewer({ posts = [], userLocation, theme = 'riso
       {(buildingsCount > 0 || activeRegion) && (
         <div aria-label="Map data attribution" style={{
           position: 'absolute', left: 14,
-          bottom: `calc(${streetViewOn ? 74 : 196}px + env(safe-area-inset-bottom))`,
+          bottom: `calc(${streetViewOn ? 74 : 196}px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))`,
           zIndex: 4, pointerEvents: 'none',
           padding: '3px 8px', borderRadius: 6,
           background: 'rgba(0,0,0,.45)', color: 'rgba(255,255,255,.85)',
@@ -1425,7 +1425,7 @@ export default function WorldMapViewer({ posts = [], userLocation, theme = 'riso
         position: 'absolute',
         left: 0, right: 0, bottom: 0, zIndex: 3,
         borderRadius: '22px 22px 0 0',
-        padding: `10px 16px calc(14px + env(safe-area-inset-bottom))`,
+        padding: `10px 16px calc(14px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))`,
         display: 'flex', flexDirection: 'column', gap: 12,
         background: 'rgba(255,255,255,0.10)',
         backdropFilter: 'blur(18px) saturate(180%)', WebkitBackdropFilter: 'blur(18px) saturate(180%)',

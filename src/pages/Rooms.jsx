@@ -422,7 +422,7 @@ function RoomCanvas({ room, userId, userName, say, onClose, onArtist, blip, hap 
       </div>))}
     </div>
 
-    <div className="px-3 py-2 flex flex-col gap-1.5" style={{ borderTop: `3px solid ${T.ink}`, background: T.paper, paddingBottom: "calc(env(safe-area-inset-bottom) + 8px)" }}>
+    <div className="px-3 py-2 flex flex-col gap-1.5" style={{ borderTop: `3px solid ${T.ink}`, background: T.paper, paddingBottom: "calc(var(--lok-bottom,env(safe-area-inset-bottom,0px)) + 8px)" }}>
       <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
         <button onClick={() => setTool("pan")} aria-pressed={tool === "pan"} className="lok-btn shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold" style={btn(tool === "pan")}>🖐 Pan</button>
         {canDraw && <button onClick={() => setTool("pen")} aria-pressed={tool === "pen"} className="lok-btn shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold" style={btn(tool === "pen")}>✏️ Draw</button>}

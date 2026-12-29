@@ -3,17 +3,17 @@
   "short_name": "LokBook",
   "description": "A home for tiny hand-drawn animations.",
   "start_url": "/",
-  "display": "standalone",
+  "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
   "background_color": "#F2EDE2",
   "theme_color": "#23306B",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icons/icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icons/icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
     }

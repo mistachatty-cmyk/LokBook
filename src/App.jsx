@@ -1837,7 +1837,7 @@ export default function LokApp(){
     <div className={`min-h-screen w-full lok-motion-${featureFlags.lokMotion||"subtle"} ${featureFlags.compactUi ? "lok-compact" : ""}`} style={{background:T.paper,color:T.ink,fontFamily:resolveFont(fontPack),...(isUnlocked("night_shift",level)&&nightShiftAmount()>0.02?{filter:`brightness(${1-nightShiftAmount()*0.16}) saturate(${1-nightShiftAmount()*0.22}) hue-rotate(${-nightShiftAmount()*8}deg)`,transition:"filter 4s linear"}:{}),animation:effect==="quake"&&!reduceMotion?"lokquake 6s infinite":"none"}}>
       <GlobalStyle T={T} pace={pace} speed={speed}/><ThemeBackdrop themeId={uiTheme} pace={pace} gyroMotion={featureFlags.enableGyroscope?gyroMotion:GYRO_ZERO} enableGyroscope={featureFlags.enableGyroscope} winIntensity={Math.max(0,1-(Date.now()-winPulseAt)/30000)}/><SkyEffect sky={sky} paper={T.paper}/><PageEffect effect={effect}/>{/* Ink Weather (roadmap, LV2): a second, unbought effect layer the day picks for you */}
       {isUnlocked("ink_weather",level)&&inkWeatherToday()!=="none"&&inkWeatherToday()!==effect&&<PageEffect effect={inkWeatherToday()}/>}
-      {!focusMode && <header className="sticky top-0 z-30 flex items-center justify-between px-4 py-3" style={{background:T.paper,borderBottom:`3px solid ${T.ink}`,gap:8}}>
+      {!focusMode && <header className="sticky top-0 z-30 flex items-center justify-between px-4 pb-3" style={{paddingTop:"calc(12px + var(--lok-top,env(safe-area-inset-top,0px)))",background:T.paper,borderBottom:`3px solid ${T.ink}`,gap:8}}>
         <button onClick={()=>setTab("feed")} aria-label="Go to feed" className="lok-btn lok-display text-2xl font-extrabold tracking-tight select-none shrink-0" style={{background:"transparent",border:"none",padding:0,whiteSpace:"nowrap",textShadow:`3px 2px 0 ${T.accent}`}}>
           Lok{kids?" Juniors":tab==="battle"?" N Slide":"Book"}
         </button>
@@ -1873,8 +1873,8 @@ export default function LokApp(){
           slot, desktop two. Rail contents arrive with the ad surfaces — the slots
           exist here so the column geometry is owned in one place. */}
       <div className="lok-shell" style={{display:"grid",justifyContent:"center",alignItems:"start",gap:vp.tier==="phone"?0:24,gridTemplateColumns:vp.tier==="desktop"?`${RAIL_W}px minmax(0,560px) ${RAIL_W}px`:vp.tier==="tablet"?`minmax(0,560px) ${RAIL_W}px`:"minmax(0,1fr)"}}>
-        {vp.tier==="desktop"&&<aside className="lok-rail lok-rail-left" style={{position:"sticky",top:88}}>{ads.rails==="both"&&<AdRail side="left" onGetLokPass={()=>setTab("shop")}/>}</aside>}
-      <main className="mx-auto w-full px-4" style={{maxWidth:560,paddingBottom:"calc(160px + env(safe-area-inset-bottom))"}}>
+        {vp.tier==="desktop"&&<aside className="lok-rail lok-rail-left" style={{position:"sticky",top:"calc(88px + var(--lok-top,env(safe-area-inset-top,0px)))"}}>{ads.rails==="both"&&<AdRail side="left" onGetLokPass={()=>setTab("shop")}/>}</aside>}
+      <main className="mx-auto w-full px-4" style={{maxWidth:560,paddingBottom:"calc(160px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))"}}>
         <div key={tab} className="lok-tabin">
         {/* Shop, Rooms, and Roadmap are lazy — they are the heaviest pages and
             most sessions never open them, so they no longer sit in the initial
@@ -1922,9 +1922,9 @@ export default function LokApp(){
         </Suspense>
         </div>
       </main>
-        {vp.tier!=="phone"&&<aside className="lok-rail lok-rail-right" style={{position:"sticky",top:88}}>{!!ads.rails&&<AdRail side="right" onGetLokPass={()=>setTab("shop")}/>}</aside>}
+        {vp.tier!=="phone"&&<aside className="lok-rail lok-rail-right" style={{position:"sticky",top:"calc(88px + var(--lok-top,env(safe-area-inset-top,0px)))"}}>{!!ads.rails&&<AdRail side="right" onGetLokPass={()=>setTab("shop")}/>}</aside>}
       </div>
-      {!focusMode && music.current && (<div className="fixed inset-x-0 z-41" style={{bottom:(!lokPass&&!kids)?"calc(88px + env(safe-area-inset-bottom))":"calc(60px + env(safe-area-inset-bottom))"}}>
+      {!focusMode && music.current && (<div className="fixed inset-x-0 z-41" style={{bottom:(!lokPass&&!kids)?"calc(88px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))":"calc(60px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))"}}>
         <MusicTicker music={music} onOpen={()=>setShowMusic(true)}/>
       </div>)}
       {showRoadmap&&<div className="fixed inset-0 z-[70] overflow-y-auto" style={{background:T.paper}}><Suspense fallback={<div className="py-10 text-center text-sm opacity-50">Loading…</div>}><Roadmap level={level} xp={xp} chests={chests} featureFlags={featureFlags} setFeatureFlags={setFeatureFlags} onClose={()=>setShowRoadmap(false)}/></Suspense></div>}
@@ -1939,7 +1939,7 @@ export default function LokApp(){
         </div>
       </div>}
       {showMusic&&<MusicSheet music={music} say={say} devMode={devMode} lokPass={lokPass} signedIn={auth.isAuthenticated()} onGetLokPass={()=>{setShowMusic(false);setTab("shop");}} onSignIn={()=>{setShowMusic(false);setShowSettings(true);}} onClose={()=>setShowMusic(false)}/>}
-      {!focusMode && ads.bottomBanner&&(()=>{const bannerAds=adsFor("banner");const b=bannerAds[adIdx%bannerAds.length];return(<div className="fixed inset-x-0 z-40 flex items-center justify-between gap-2 px-4 py-1.5 text-xs font-bold" {...(AD_PROVIDER!=="placeholder"?{"data-ad-slot":b.slot,"data-ad-format":"banner"}:{})} style={{bottom:`calc(60px + env(safe-area-inset-bottom))`,background:T.card,borderTop:`2px dashed ${T.ink}`,color:T.ink,opacity:adVisible?1:0,transition:"opacity .3s ease",pointerEvents:adVisible?"auto":"none"}}>
+      {!focusMode && ads.bottomBanner&&(()=>{const bannerAds=adsFor("banner");const b=bannerAds[adIdx%bannerAds.length];return(<div className="fixed inset-x-0 z-40 flex items-center justify-between gap-2 px-4 py-1.5 text-xs font-bold" {...(AD_PROVIDER!=="placeholder"?{"data-ad-slot":b.slot,"data-ad-format":"banner"}:{})} style={{bottom:`calc(60px + var(--lok-bottom,env(safe-area-inset-bottom,0px)))`,background:T.card,borderTop:`2px dashed ${T.ink}`,color:T.ink,opacity:adVisible?1:0,transition:"opacity .3s ease",pointerEvents:adVisible?"auto":"none"}}>
         {/* AdSense: replace inner span with <ins class="adsbygoogle"> at deploy; slot id in data-ad-slot. data-ad-* attrs only emitted once a real provider is wired — placeholder mode ships no ad-network markup */}
         <span className="opacity-70 truncate" key={adIdx} style={{animation:"lokrise .3s ease"}}>Ad · {b.text}</span>
         <button onClick={()=>setTab("shop")} aria-label="Remove ads with LokPass" className="underline shrink-0" style={{color:T.accent}}>Remove with LokPass</button>
@@ -1958,7 +1958,7 @@ export default function LokApp(){
           <button onClick={()=>{const uid=auth.getUserId();if(uid)pushSave(uid,getSaveBlob(),galleryRef.current).catch(()=>{});setSyncPrompt(null);say("Keeping this device's save","success");}} className="lok-btn w-full py-2.5 rounded-xl text-sm font-extrabold" style={{background:T.paper,color:T.ink,border:`2.5px solid ${T.ink}`}}>Keep this device</button>
         </div>
       </div>)}
-      {!focusMode && <nav className="fixed bottom-0 inset-x-0 z-39 flex" style={{background:T.paper,borderTop:`3px solid ${T.ink}`,paddingBottom:"env(safe-area-inset-bottom)"}} role="navigation" aria-label="Main navigation">
+      {!focusMode && <nav className="fixed bottom-0 inset-x-0 z-39 flex" style={{background:T.paper,borderTop:`3px solid ${T.ink}`,paddingBottom:"var(--lok-bottom,env(safe-area-inset-bottom,0px))"}} role="navigation" aria-label="Main navigation">
         {[["feed",kids?"Home":"Feed",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>],["gallery",kids?"You":"You",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>],["studio","Studio",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg>],["battle",kids?"Draw":"Battle",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M2 2l20 20"/></svg>],["front","Rush",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>],["rooms","Rooms",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>],["shop","Shop",<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>]].map(([id,label,icon])=>{const on=tab===id;return(<button key={id} onClick={()=>setTab(id)} aria-label={`Go to ${label}`} aria-current={on?"page":undefined} className="lok-btn lok-display relative flex-1 py-2.5 text-xs font-bold flex flex-col items-center gap-0.5" style={{color:on?T.accent:T.ink,transition:"color .2s ease"}}>
           {on&&<span className="absolute left-1/2 rounded-full" style={{top:4,width:22,height:3,transform:"translateX(-50%)",background:T.accent}} aria-hidden="true"/>}
           <span style={{opacity:on?1:0.6}} aria-hidden="true">{icon}</span>

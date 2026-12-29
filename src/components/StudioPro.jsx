@@ -150,7 +150,7 @@ export default function StudioPro({ open, onClose, spec, onSpecChange, unlocked,
         maxWidth: 480, maxHeight: "88vh", background: T.paper, color: T.ink,
         border: `3px solid ${T.ink}`, borderBottom: "none", borderRadius: "20px 20px 0 0",
         boxShadow: `0 -8px 0 ${T.shadow}`, display: "flex", flexDirection: "column",
-        paddingBottom: "env(safe-area-inset-bottom)",
+        paddingBottom: "var(--lok-bottom,env(safe-area-inset-bottom,0px))",
       }}>
         {/* header */}
         <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0" style={{ borderBottom: `2.5px solid ${T.ink}` }}>
