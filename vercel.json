@@ -1,5 +1,11 @@
 {
   "rewrites": [
-    { "source": "/flip/:id", "destination": "/api/flip/:id" }
-  ]
+    {
+      "source": "/flip/:id",
+      "destination": "/api/flip/:id"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
