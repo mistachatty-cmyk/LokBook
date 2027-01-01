@@ -1682,12 +1682,15 @@ export default function LokApp(){
   // ask in the app and it is always an explicit tap — never auto-shown.
   const[showWaitlist,setShowWaitlist]=useState(null);
   const[joinedWaitlist,setJoinedWaitlist]=useState(hasJoinedWaitlist);
+  // At most once a day, remembered across visits, so publishing a lot never nags.
   const guestPromptCooldown=useRef(0);
-  const nudgeGuestSave=useCallback(reason=>{
+  const nudgeGuestSave=useCallback(async reason=>{
     if(auth.isAuthenticated())return;
     const now=Date.now();
-    if(now-guestPromptCooldown.current<120000)return;
+    if(now-guestPromptCooldown.current<86400000)return;
     guestPromptCooldown.current=now;
+    if(now-(Number(await store.get("lok:guestNudgeLastShown"))||0)<86400000)return;
+    await store.set("lok:guestNudgeLastShown",now);
     setShowGuestPrompt(reason);
   },[auth]);
   useEffect(()=>{
