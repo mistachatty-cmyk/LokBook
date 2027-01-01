@@ -1540,12 +1540,15 @@ export default function LokApp(){
   // once-per-reminder-window check for guests who've been unauthenticated
   // long enough that their local-only save is genuinely at risk.
   const[showGuestPrompt,setShowGuestPrompt]=useState(null); // null | "publish" | "expiry"
+  // At most once a day, remembered across visits, so publishing a lot never nags.
   const guestPromptCooldown=useRef(0);
-  const nudgeGuestSave=useCallback(reason=>{
+  const nudgeGuestSave=useCallback(async reason=>{
     if(auth.isAuthenticated())return;
     const now=Date.now();
-    if(now-guestPromptCooldown.current<120000)return;
+    if(now-guestPromptCooldown.current<86400000)return;
     guestPromptCooldown.current=now;
+    if(now-(Number(await store.get("lok:guestNudgeLastShown"))||0)<86400000)return;
+    await store.set("lok:guestNudgeLastShown",now);
     setShowGuestPrompt(reason);
   },[auth]);
   useEffect(()=>{
