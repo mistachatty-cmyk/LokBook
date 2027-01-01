@@ -7,5 +7,6 @@
   ],
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" = \"release/2027-01-01-easy-ui-build\" ] && [ \"$VERCEL_ENV\" = \"production\" ] && exit 1 || exit 0"
 }
